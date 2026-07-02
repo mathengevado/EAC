@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAC Certificate of Origin</title>
+    <style>
+        /* Screen view styling */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f3f4f6; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 40px 0; 
+            margin: 0; 
+        }
+
+        /* Container sized to standard A4 dimensions at 96 DPI */
+        .certificate-page {
+            position: relative;
+            width: 794px;   
+            height: 1123px; 
+            background-image: url('QWE.jpg'); /* Ensure your saved image has this exact filename */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: ceSnter;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            background-color: #ffffff;
+        }
+
+        /* Print execution stylesheet overrides */
+        @media print {
+            body { 
+                background: none; 
+                padding: 0; 
+                margin: 0; 
+            }
+            .certificate-page { 
+                box-shadow: none; 
+                width: 210mm; 
+                height: 297mm; 
+                /* Forces the browser to print the background image layout */
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact; 
+            }
+        }
+
+        /* Defines absolute paper margins for hardware routing */
+        @page { 
+            size: A4 portrait; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main visual certificate target container -->
+    <div class="certificate-page"></div>
+
+    <script>
+        // Fires immediately when the background graphics finish loading into memory
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500); // 500ms delay ensures visual paint finishes before dialog interception
+        };
+    </script>
+</body>
+</html>
